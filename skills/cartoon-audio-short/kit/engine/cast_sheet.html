@@ -1,0 +1,21 @@
+<!doctype html><html><body style="margin:0;background:#4a5068"><canvas id="c"></canvas>
+<script type="module">
+// cast / expression sheet (v4 gates): node cast_sheet.mjs <spec.json> <out.png>
+// spec = { cols, cell: [w, h], crop: [x0, y0, x1, y1] in the 600x1000 design card, scale, bg, items: [[who, opts, label, fn?], ...] }
+import * as T from './toon.js';
+try { const ff = new FontFace('Mitr', await (await fetch('./fonts/Mitr-SemiBold.ttf')).arrayBuffer(), { weight: '600' }); await ff.load(); document.fonts.add(ff); } catch (e) {}
+const S = JSON.parse(decodeURIComponent(location.hash.slice(1))), [x0, y0, x1, y1] = S.crop || [0, 0, 600, 1000], [cw, ch] = S.cell || [300, 500], cols = S.cols || 6;
+const c = document.getElementById('c'), rows = Math.ceil(S.items.length / cols); c.width = cols * cw; c.height = rows * ch; const g = c.getContext('2d');
+g.fillStyle = S.bg || '#c9cfdc'; g.fillRect(0, 0, c.width, c.height);
+const k = Math.max(cw / (x1 - x0), ch / (y1 - y0)) * (S.scale || 1), cv = document.createElement('canvas'); cv.width = Math.ceil(600 * k); cv.height = Math.ceil(1000 * k); const cg = cv.getContext('2d');
+S.items.forEach(([who, o, label, fn], i) => {
+  cg.setTransform(1, 0, 0, 1, 0, 0); cg.clearRect(0, 0, cv.width, cv.height); cg.setTransform(k, 0, 0, k, 0, 0);
+  const opts = { seed: 3, light: -Math.PI / 2, ...o };
+  if (opts.faceTrack) { opts.face = T.faceAt(opts.faceTrack.f, opts.faceTrack.track, opts.seed, { life: 0 }); delete opts.faceTrack; }
+  T[fn || 'personFront'](new T.Pen(cg), who, opts);
+  const X = (i % cols) * cw, Y = Math.floor(i / cols) * ch;
+  g.save(); g.beginPath(); g.rect(X, Y, cw, ch); g.clip(); g.drawImage(cv, X - x0 * k + (cw - (x1 - x0) * k) / 2, Y - y0 * k); g.restore();
+  g.fillStyle = '#1c2030'; g.font = '600 15px Mitr, sans-serif'; g.fillText(label ?? (o.expr || ''), X + 6, Y + 18);
+});
+window.done = true;
+</script></body></html>

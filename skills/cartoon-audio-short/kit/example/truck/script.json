@@ -1,0 +1,8 @@
+{ "voices": { "narr": { "voice": "en-US-AndrewNeural", "rate": "-4%", "pitch": "-2Hz" }, "worker": { "voice": "en-US-GuyNeural", "rate": "+6%", "pitch": "-6Hz", "volume": "+10%" } },
+  "lines": [
+    { "who": "narr", "text": "What happens to your trash after the truck swallows it?", "gap": 0.3 },
+    { "who": "narr", "text": "It gets crushed, with the force of nine elephants.", "gap": 0.2 },
+    { "who": "worker", "text": "Stand back!", "gap": 0.35 },
+    { "who": "narr", "text": "Two hydraulic arms push this blade with about thirty-six tonnes.", "gap": 0.35 },
+    { "who": "narr", "text": "So never, ever hide in a dumpster.", "gap": 0.9 }
+  ] }

@@ -1,0 +1,45 @@
+{
+ "total": 14.18,
+ "lines": [
+  {
+   "th": "What happens to your trash after the truck swallows it?",
+   "en": "",
+   "who": "narr",
+   "clip": "l01.mp3",
+   "t": 0.02,
+   "end": 2.444
+  },
+  {
+   "th": "It gets crushed, with the force of nine elephants.",
+   "en": "",
+   "who": "narr",
+   "clip": "l02.mp3",
+   "t": 2.744,
+   "end": 5.644
+  },
+  {
+   "th": "Stand back!",
+   "en": "",
+   "who": "worker",
+   "clip": "l03.mp3",
+   "t": 5.844,
+   "end": 6.641
+  },
+  {
+   "th": "Two hydraulic arms push this blade with about thirty-six tonnes.",
+   "en": "",
+   "who": "narr",
+   "clip": "l04.mp3",
+   "t": 6.991,
+   "end": 10.676
+  },
+  {
+   "th": "So never, ever hide in a dumpster.",
+   "en": "",
+   "who": "narr",
+   "clip": "l05.mp3",
+   "t": 11.026,
+   "end": 13.28
+  }
+ ]
+}

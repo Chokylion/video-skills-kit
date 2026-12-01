@@ -1,0 +1,26 @@
+import { chromium } from 'playwright-core';
+import { pathToFileURL } from 'node:url';
+import { resolve } from 'node:path';
+const browser = await chromium.launch({ executablePath: 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', headless: true, args: ['--ignore-gpu-blocklist', '--enable-webgl', '--use-angle=d3d11'] });
+const page = await browser.newPage({ viewport: { width: 1920, height: 1080 } });
+await page.goto(pathToFileURL(resolve('mh-diorama.html')).href);
+await page.waitForFunction(() => window.__dioramaReady === true);
+const r = await page.evaluate(() => {
+  const { renderer, scene, camera, post } = window.__diorama;
+  const gl = renderer.getContext();
+  const px = new Uint8Array(4);
+  const time = (fn, n = 20) => { fn(); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); const t0 = performance.now(); for (let i = 0; i < n; i++) fn(); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); return ((performance.now() - t0) / n).toFixed(1); };
+  const full = time(() => post.render(scene, camera));
+  renderer.shadowMap.autoUpdate = false;
+  const noShadow = time(() => post.render(scene, camera));
+  renderer.shadowMap.autoUpdate = true;
+  renderer.setRenderTarget(post.rt);
+  const sceneOnly = time(() => renderer.render(scene, camera));
+  renderer.setRenderTarget(null);
+  const postOnly = time(() => renderer.render(post.scene, post.camera));
+  renderer.render(scene, camera);
+  const info = renderer.info.render;
+  return { full, noShadow, sceneOnly, postOnly, calls: info.calls, tris: info.triangles, size: [post.size.x, post.size.y] };
+});
+console.log(r);
+await browser.close();
