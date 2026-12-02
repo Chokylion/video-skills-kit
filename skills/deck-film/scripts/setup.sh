@@ -3,8 +3,9 @@
 #   sh setup.sh                  download lemo-opuscar, OpenMontage and the diorama playbook (tested versions), their packages,
 #                                the voice model and the instruments (about 2 GB, 10-20 min the first time)
 #   sh setup.sh --check          report what is installed; change nothing
+#   sh setup.sh --all            everything in one go: the libraries, the film source and the skills for the agents on this PC
 #   sh setup.sh --film           also copy the worked example (One Day of MH in Wafer Sort, cut 6) to ~/lemo-opuscar/films/mh-wafersort
-#   sh setup.sh --skills claude  also copy this kit's skills to ~/.claude/skills      (--skills copilot: ~/.copilot/skills)
+#   sh setup.sh --skills claude  also copy this kit's skills to ~/.claude/skills      (copilot: ~/.copilot/skills, auto: whichever exists)
 # Runs in Git Bash on Windows, and in any terminal on macOS / Linux.
 set -e
 LEMO_URL=https://github.com/lemomo-ai/lemo-opuscar.git
@@ -23,9 +24,10 @@ MODE=all; FILM=0; AGENT=
 while [ $# -gt 0 ]; do
   case $1 in
     --check) MODE=check ;;
+    --all) FILM=1; AGENT=auto ;;
     --film) FILM=1 ;;
     --skills) shift; AGENT=$1 ;;
-    -h|--help) sed -n '2,8p' "$0"; exit 0 ;;
+    -h|--help) sed -n '2,9p' "$0"; exit 0 ;;
     *) echo "unknown option: $1 (try: sh setup.sh --help)"; exit 1 ;;
   esac
   shift
@@ -113,24 +115,6 @@ lemo_deps() {
   lemo_ready && ok "packages, voice model, studio lighting and instruments" || die "lemo-opuscar is not complete: read the messages above"
 }
 
-# The film is set in Barlow (SIL OFL). Without it the page falls back to another font and every layout check loses its meaning.
-font() {
-  echo "== font"
-  dirs="/c/Windows/Fonts $HOME/Library/Fonts /Library/Fonts $HOME/.fonts $HOME/.local/share/fonts /usr/share/fonts /usr/local/share/fonts"
-  [ -z "$LOCALAPPDATA" ] || dirs="$(cygpath -u "$LOCALAPPDATA" 2>/dev/null || echo "$LOCALAPPDATA")/Microsoft/Windows/Fonts $dirs"
-  missing=
-  for w in Regular Medium SemiBold Bold; do
-    found=0
-    for d in $dirs; do
-      [ -d "$d" ] && [ -n "$(find "$d" -iname "Barlow-$w.ttf" 2>/dev/null | head -1)" ] && { found=1; break; }
-    done
-    [ $found = 1 ] || missing="$missing $w"
-  done
-  if [ -z "$missing" ]; then ok "Barlow (Regular, Medium, SemiBold, Bold)"
-  else warn "Barlow is not installed:$missing"
-    echo "    download it from https://fonts.google.com/specimen/Barlow and install Regular, Medium, SemiBold and Bold, then run this again"; fi
-}
-
 film() {
   echo "== worked example"
   dest="$LEMO/films/$FILM_NAME"
@@ -140,10 +124,8 @@ film() {
   ok "the film source is in $dest  (build: sh \"$dest/build.sh\")"
 }
 
-skills() {   # copy every skill that sits next to this one (the kit's skills folder) into the agent's skills folder
-  echo "== skills"
-  case $AGENT in claude) to="$HOME/.claude/skills" ;; copilot) to="$HOME/.copilot/skills" ;; *) die "--skills needs claude or copilot" ;; esac
-  mkdir -p "$to"
+copy_skills() {   # copy every skill that sits next to this one (the kit's skills folder) into one agent's skills folder
+  to=$1; mkdir -p "$to"
   for s in "$SKILL"/../*/; do
     n=$(basename "$s"); [ -f "$s/SKILL.md" ] || continue
     if [ "$(cd "$s" && pwd)" = "$(cd "$to/$n" 2>/dev/null && pwd)" ]; then ok "$n is already there"; continue; fi
@@ -152,10 +134,22 @@ skills() {   # copy every skill that sits next to this one (the kit's skills fol
   if [ -d "$DIO/.git" ] && [ ! -e "$to/diorama" ]; then cp -r "$DIO" "$to/diorama"; rm -rf "$to/diorama/.git"; ok "diorama → $to/diorama"; fi
 }
 
+skills() {
+  echo "== skills"
+  case $AGENT in
+    claude) copy_skills "$HOME/.claude/skills" ;;
+    copilot) copy_skills "$HOME/.copilot/skills" ;;
+    auto) found=0
+      if [ -d "$HOME/.claude" ]; then copy_skills "$HOME/.claude/skills"; found=1; fi
+      if [ -d "$HOME/.copilot" ]; then copy_skills "$HOME/.copilot/skills"; found=1; fi
+      [ $found = 1 ] || copy_skills "$HOME/.claude/skills" ;;
+    *) die "--skills needs claude, copilot or auto" ;;
+  esac
+}
+
 tools || { [ "$MODE" = check ] || die "install the missing tools above, then run this again"; }
 echo "== libraries"
 lib lemo-opuscar "$LEMO" "$LEMO_URL" "$LEMO_SHA"; lib OpenMontage "$OM" "$OM_URL" "$OM_SHA"; lib "diorama playbook" "$DIO" "$DIO_URL" "$DIO_SHA"
 lemo_deps
-font
 [ "$MODE" = check ] || { [ $FILM = 0 ] || film; [ -z "$AGENT" ] || skills; }
-[ "$MODE" = check ] || echo "Ready: the film engine is in $LEMO"
+[ "$MODE" = check ] || echo "Ready: the film engine is in $LEMO. Next: open your agent in that folder and say: use the deck-film skill."

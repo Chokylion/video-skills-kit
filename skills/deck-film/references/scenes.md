@@ -42,7 +42,7 @@ function s05b(t) {
 Time helpers (`src/ui/kit.js`): `fade(t, t0, t1, in, out)`, `rise(t, t0, dur, px)` → `[alpha, offset]`, `seg(t, a, b)` → 0..1, `lerp`, `clamp`, `ss` (smoothstep), `eo` (ease out), `lin`.
 
 ## The 2D kit (`src/ui/kit.js`)
-Colours `C` (`blue #0067B9`, `navy #00325C`, `red #C81A28`, `amber`, `green`, `panel #F5F6F7`, tints), page margin `M = 120`, font Barlow.
+Colours `C` (`blue #0067B9`, `navy #00325C`, `red #C81A28`, `amber`, `green`, `panel #F5F6F7`, tints), page margin `M = 120`, font Barlow (loaded by `index.html` from `fonts/`, weights 400, 500, 600, 700 only).
 
 | Call | Draws |
 |---|---|

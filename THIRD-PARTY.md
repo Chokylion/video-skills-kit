@@ -12,7 +12,7 @@ The skills `deck-film`, `3d-explainer`, `skill-router` and `cartoon-audio-short`
 
 An existing clone is never changed. To try the newest version of one: `git -C ~/lemo-opuscar fetch --depth 1 origin main && git -C ~/lemo-opuscar checkout FETCH_HEAD` (the same for `~/OpenMontage` and `~/diorama`).
 
-Engines that lemo-opuscar installs: three.js (MIT), Kokoro TTS (Apache-2.0), faster-whisper (MIT), VCSL samples (CC0), Playwright (Apache-2.0). You install ffmpeg (LGPL/GPL) and the font Barlow (SIL OFL 1.1) yourself.
+Engines that lemo-opuscar installs: three.js (MIT), Kokoro TTS (Apache-2.0), faster-whisper (MIT), VCSL samples (CC0), Playwright (Apache-2.0). You install ffmpeg (LGPL/GPL) yourself.
 
 ## Code in this kit that derives from them
 
@@ -22,6 +22,7 @@ Engines that lemo-opuscar installs: three.js (MIT), Kokoro TTS (Apache-2.0), fas
 | `skills/cartoon-audio-short/references/reference-study/` | the written reports of the reference study of [claude-animated-shorts](https://github.com/mromidev/claude-animated-shorts) by Mr omi (its frames and contact sheets are not copied) | MIT; notice kept as `LICENSE-claude-animated-shorts` |
 | `skills/cartoon-audio-short/kit/vendor/three.module.js` | three.js | MIT |
 | `skills/3d-explainer/example/fonts/` | Inter, JetBrains Mono | SIL OFL 1.1; licence texts next to them |
+| `skills/deck-film/example/fonts/` | Barlow (Regular, Medium, SemiBold, Bold) by The Barlow Project Authors | SIL OFL 1.1; `OFL-barlow.txt` next to them |
 
 ## Used, not included: get them yourself
 

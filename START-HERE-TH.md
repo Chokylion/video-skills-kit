@@ -1,38 +1,40 @@
 # เริ่มตรงนี้ (ภาษาไทย)
 
-ชุดนี้คือของทั้งหมดที่ใช้ทำคลิป **One Day of MH in Wafer Sort** (วิดีโอ Senior Project 5 นาที) จัดไว้ให้คนอื่นทำต่อได้ โดยใช้ AI agent (Claude Code หรือ GitHub Copilot) เป็นคนลงมือ
+ชุดนี้คือของทั้งหมดที่ใช้ทำคลิป **One Day of MH in Wafer Sort** (วิดีโอ Senior Project 5 นาที) จัดไว้ให้คนอื่นทำต่อได้ โดยให้ AI agent (Claude Code หรือ GitHub Copilot) เป็นคนลงมือ
 
 ดูคลิป: https://chokylion.github.io/mh-wafersort-video/
 
-## ต้องมีอะไรในเครื่อง
-- Git, Node 20 ขึ้นไป, ffmpeg, uv (Windows ใช้ Git Bash)
-  `winget install Git.Git OpenJS.NodeJS.LTS Gyan.FFmpeg astral-sh.uv`
-- ฟอนต์ Barlow (Regular, Medium, SemiBold, Bold) จาก https://fonts.google.com/specimen/Barlow
-- ที่ว่างประมาณ 4 GB และ RAM 16 GB
+## ติดตั้ง: วางลิงก์ให้ AI แค่บรรทัดเดียว
 
-## ติดตั้ง (ครั้งเดียว)
-เปิด Git Bash แล้วพิมพ์
+เปิด Claude Code หรือ GitHub Copilot (โหมด agent) แล้ววาง
+
+> ติดตั้งชุดนี้ให้หน่อย แล้วเตรียมให้พร้อมทำหนังต่อ: https://github.com/Chokylion/video-skills-kit
+
+AI จะอ่านขั้นตอนใน README แล้วทำเองทั้งหมด ใช้ประมาณ 10-20 นาที โหลดประมาณ 2 GB ครั้งเดียว สิ่งที่คุณอาจต้องทำมีอย่างเดียว คือถ้า AI ลงโปรแกรมเพิ่ม (Git, Node, ffmpeg, uv) มันจะขอให้ปิดแล้วเปิดโปรแกรมใหม่หนึ่งครั้ง
+
+เครื่องควรมีที่ว่างประมาณ 4 GB และ RAM 16 GB ไม่ต้องลงฟอนต์เอง ฟอนต์มากับชุดแล้ว
+
+## ถ้าอยากทำเองโดยไม่ใช้ AI
+ลง Git, Node 20 ขึ้นไป, ffmpeg, uv ก่อน แล้วเปิด Git Bash พิมพ์สองบรรทัด
 
 ```sh
-git clone https://github.com/Chokylion/video-skills-kit.git
-cd video-skills-kit
-sh setup.sh --check                    # ดูว่าขาดอะไร
-sh setup.sh --film --skills claude     # โหลดประมาณ 2 GB ใช้ 10-20 นาที (ถ้าใช้ Copilot เปลี่ยนเป็น --skills copilot)
+git clone https://github.com/Chokylion/video-skills-kit.git ~/video-skills-kit
+sh ~/video-skills-kit/setup.sh --all
 ```
 
-เสร็จแล้วจะได้
+## ติดตั้งเสร็จแล้วได้อะไร
 - `~/lemo-opuscar` เครื่องมือทำหนัง (เรนเดอร์ เสียงพากย์ ตรวจเวลาอ่าน)
 - `~/OpenMontage` คู่มือกำกับเสียงและรีวิว
 - `~/diorama` คู่มือทำฉาก 3D แบบ pixel diorama
 - `~/lemo-opuscar/films/mh-wafersort` ไฟล์ต้นฉบับของหนัง (cut 6)
-- skill ทั้งหมดใน `~/.claude/skills` (หรือ `~/.copilot/skills`)
+- skill ทั้งหมดใน `~/.claude/skills` หรือ `~/.copilot/skills`
 
 ## เริ่มทำงาน
 เปิด agent ในโฟลเดอร์ `~/lemo-opuscar` แล้วสั่งประมาณนี้
 
-> ใช้ skill deck-film อ่านไฟล์ handover ของหนัง MH ก่อน แล้ว build หนังหนึ่งรอบเพื่อเช็กว่าเครื่องพร้อม
+> ใช้ skill deck-film อ่านไฟล์ handover ของหนัง MH ก่อน แล้วสรุปให้ฟังว่าหนังอยู่ตรงไหน มีงานอะไรค้าง
 
-build เต็มหนึ่งรอบ (`sh films/mh-wafersort/build.sh`) ใช้ประมาณ 20 นาที จบแล้วเปิด `films/mh-wafersort/out/report.html` ดูผล
+build หนังเต็มหนึ่งรอบ (`sh films/mh-wafersort/build.sh`) ใช้ประมาณ 20 นาที จบแล้วเปิด `films/mh-wafersort/out/report.html` ดูผล
 
 ## อยากแก้หนัง ทำแบบนี้
 1. บอก agent ว่าจะแก้ตรงไหน (นาทีที่เท่าไร เปลี่ยนเป็นอะไร)

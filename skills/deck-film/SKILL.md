@@ -17,7 +17,7 @@ Paths that start with `scripts/`, `example/` or `references/` are inside this sk
 ## Before you start
 Run `sh "<this skill's folder>/scripts/setup.sh" --check` (Git Bash on Windows).
 - **Anything `!` or `✗`:** run it without `--check`. It downloads lemo-opuscar (render, voice and sound tools), OpenMontage (directing guides) and the diorama playbook (the 3D look) at the versions that made the film, about 2 GB, 10–20 minutes, once. Run it in the background.
-- **Barlow missing:** the film's font. Ask the user to install it (the script prints the link). With another font every layout check is meaningless.
+- **The font needs no install.** Barlow travels with the film in `example/fonts/` and the page loads it itself. A new film copied from the example keeps it.
 - **To work on the MH film itself:** `sh scripts/setup.sh --film` copies the example to `~/lemo-opuscar/films/mh-wafersort`. Then read [references/mh-film-handover.md](references/mh-film-handover.md) first.
 
 OpenMontage needs no install: read `~/OpenMontage/skills/meta/voice-performance-director.md` and `reviewer.md` and apply them. Windows problems: [references/gotchas.md](references/gotchas.md).
